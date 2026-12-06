@@ -59,7 +59,12 @@
 // this board's actual WiFi.channel() ever differs, main.cpp logs a warning
 // at boot -- update both this constant and the sensor's, then reflash both,
 // if the router's channel ever changes.
-#define ESPNOW_WIFI_CHANNEL 2
+#define ESPNOW_WIFI_CHANNEL 11
+// Updated 2026-08-31 -- "ASUS_FC" auto-channel-reshuffled from 2 to 11 on
+// its own; this board's own boot log caught the mismatch immediately
+// ("router assigned channel 11 but the sensor node is hardcoded to channel
+// 2"), confirming both boards were healthy the whole time and simply
+// couldn't hear each other. See esp32/include/config.h's matching comment.
 
 // Sensor silence watchdog: if no SensorPacket has arrived over ESP-NOW for
 // this long, re-run the same esp_now_deinit()/initEspNow() recovery

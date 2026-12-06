@@ -23,17 +23,21 @@
 // this board guaranteed that by joining the same AP as the master and
 // letting the router assign the channel to both; without an AP join, the
 // channel has to be fixed at compile time instead:
-#define ESPNOW_WIFI_CHANNEL 2
+#define ESPNOW_WIFI_CHANNEL 11
 // ^ Must match whatever channel the ESP32-S3 master's WiFi actually lands
 // on -- check the master's boot log line "[WIFI] Connected. IP=... Channel=N
-// ...". Updated 2026-08-28 to 2 for the "ASUS_FC" network. Routers with
-// auto-channel-select can change this later (e.g. after a reboot or
-// interference-driven reshuffle) -- if ESP-NOW packets silently stop
-// arriving at the master despite this board's [TX] lines looking normal,
-// check the master's actual channel first. The master logs a boot-time
-// warning if its own channel doesn't match this value, but can't fix a
-// mismatch itself -- update this constant and reflash this board if it
-// happens.
+// ...". Updated 2026-08-31 to 11 -- exactly the auto-channel reshuffle this
+// comment warned about: same "ASUS_FC" network, router silently moved from
+// channel 2 to channel 11 on its own, confirmed via the master's own boot
+// warning ("router assigned channel 11 but the sensor node is hardcoded to
+// channel 2"). Diagnosed live: sensor was transmitting fine the whole time
+// (confirmed online), master was reachable and healthy the whole time --
+// neither board was at fault, they were just tuned to different channels
+// and couldn't hear each other. If ESP-NOW packets silently stop arriving
+// at the master despite this board's [TX] lines looking normal, check the
+// master's actual channel first. The master logs a boot-time warning if its
+// own channel doesn't match this value, but can't fix a mismatch itself --
+// update this constant and reflash this board if it happens.
 
 // MAC address of the ESP32-S3 master node's WiFi station interface. Flash
 // esp32s3_master/ first and copy the "[BOOT] Master MAC (WiFi STA): XX:XX:XX:XX:XX:XX"

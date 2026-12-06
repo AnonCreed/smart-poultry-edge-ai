@@ -274,6 +274,8 @@ KiCad schematic + PCB for the ESP32 sensor node live in `hardware/kicad/`
 the DHT11, MQ-137, fan/heater relay drive, and terminal-block wiring
 described in `hardware/esp32/README.md`.
 
+![KiCad schematic](docs/images/kicad_schematic.png)
+
 ![KiCad PCB top-copper layout](docs/images/kicad_pcb_layout.png)
 
 ## Documentation & Reports
